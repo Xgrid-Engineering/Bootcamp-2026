@@ -1,6 +1,6 @@
-# Bootcamp 2026 — Setup Guide
+# Bootcamp 2026 — Project Setup & Submission Guide
 
-Welcome to the 2026 Bootcamp! This guide walks you through forking the repository, completing your project, and submitting your work via a Pull Request.
+Welcome to the 2026 Bootcamp! This guide walks you through creating your project repository, developing your solution, reviewing your code with AI tools, and submitting your work for evaluation.
 
 ---
 
@@ -8,113 +8,182 @@ Welcome to the 2026 Bootcamp! This guide walks you through forking the repositor
 
 Before you begin, make sure you have:
 
-- A **GitHub account**
-- **Git** installed on your machine
-- Access to the bootcamp repository (link shared by your program coordinator)
+* A GitHub account
+* Git installed on your machine
+* Access to the project requirements shared by the bootcamp team
+* A code editor (VS Code, Cursor, Windsurf, etc.)
+* An AI code review tool such as Kodezi, CodeRabbit, or any equivalent solution
 
 ---
 
-## Step 1: Fork the Repository
+## Step 1: Create Your Project Repository
 
-1. Open the bootcamp repository: [github.com/Xgrid-Engineering/Bootcamp-2026](https://github.com/Xgrid-Engineering/Bootcamp-2026)
-2. Click the **Fork** button in the top-right corner of the page.
-3. Select your personal GitHub account as the fork destination.
-4. Wait for GitHub to create your fork — you will be redirected to your copy of the repo.
+Create a new repository in your personal GitHub account.
+
+### Repository Naming Convention
+
+Use the following format:
+
+```text
+bootcamp-2026-<project-name>
+```
+
+Example:
+
+```text
+bootcamp-2026-invoice-clearing
+bootcamp-2026-ai-support-agent
+bootcamp-2026-task-manager
+```
+
+### Repository Settings
+
+When creating the repository:
+
+* Set the repository visibility to **Private**
+* Initialize with a README if desired
 
 ---
 
-## Step 2: Clone Your Fork Locally
+## Step 2: Add Bootcamp Reviewers as Collaborators
+
+To allow project evaluation, add the assigned reviewers as collaborators to your repository.
+
+1. Open your repository on GitHub.
+2. Go to **Settings → Collaborators and Teams**.
+3. Click **Add People**.
+4. Add the reviewers assigned to your cohort (shared separately by the bootcamp team).
+5. Ensure they have access before requesting a review.
+
+> Your submission cannot be reviewed unless the assigned reviewers have access to your repository.
+
+---
+
+## Step 3: Clone Your Repository Locally
 
 ```bash
-git clone https://github.com/<your-username>/Bootcamp-2026.git
-cd Bootcamp-2026
+git clone https://github.com/<your-username>/<repository-name>.git
+cd <repository-name>
+```
+
+Example:
+
+```bash
+git clone https://github.com/sara-khan/bootcamp-2026-invoice-clearing.git
+cd bootcamp-2026-invoice-clearing
 ```
 
 ---
 
-## Step 3: Set Up the Upstream Remote
+## Step 4: Create a Development Branch
 
-This keeps your fork in sync with the original bootcamp repository.
+Do not work directly on the `main` branch.
 
-```bash
-git remote add upstream https://github.com/Xgrid-Engineering/Bootcamp-2026.git
-git remote -v   # verify both origin and upstream are listed
-```
-
----
-
-## Step 4: Create a Branch for Your Work
-
-Never commit directly to `main`. Create a dedicated branch named after yourself and your project.
+Create a feature branch:
 
 ```bash
 git checkout -b <your-name>/<project-name>
-# Example: git checkout -b sara-khan/invoice-clearing
+```
+
+Example:
+
+```bash
+git checkout -b sara-khan/invoice-clearing
 ```
 
 ---
 
-## Step 5: Complete Your Project
+## Step 5: Build Your Project
 
-Work inside the folder designated for your project submission:
+Implement the requirements provided for your assigned project.
 
+At a minimum, your repository should contain:
+
+```text
+README.md
+src/
+docs/
+screenshots/
 ```
-<project-folder>/submissions/<your-name>/
-```
 
-Create that folder if it does not exist. Place all your code, screenshots, and documentation here. Refer to the project-specific README for what to include.
+Your README should include:
+
+* Project overview
+* Setup instructions
+* How to run the application
+* Architecture or design decisions
+* Assumptions made during implementation
 
 ---
 
 ## Step 6: Commit and Push Your Work
 
+Commit your changes regularly.
+
 ```bash
 git add .
-git commit -m "Add <your-name> submission for <project-name>"
+git commit -m "Implement initial project solution"
 git push origin <your-name>/<project-name>
 ```
 
 ---
 
-## Step 7: Open a Pull Request
+## Step 7: Create a Pull Request
 
-1. Go to your fork on GitHub (`https://github.com/<your-username>/Bootcamp-2026`).
-2. Click **Compare & pull request** (GitHub will prompt this after a push).
-3. Set the **base repository** to `Xgrid-Engineering/Bootcamp-2026` and **base branch** to `main`.
-4. Fill in the PR title and description:
-   - **Title:** `[Bootcamp 2026] <Your Name> — <Project Name>`
-   - **Description:** Briefly describe what you built, what you learned, and any optional parts you completed.
-5. Click **Create pull request**.
+Open a Pull Request from your feature branch into your repository's `main` branch.
+
+### Pull Request Title Format
+
+```text
+[Bootcamp 2026] <Your Name> — <Project Name>
+```
+
+Example:
+
+```text
+[Bootcamp 2026] Sara Khan — Invoice Clearing
+```
+
+### Pull Request Description
+
+Include:
+
+* Project summary
+* Features completed
+* Challenges encountered
+* Known limitations
+* Screenshots (if applicable)
 
 ---
 
-## Step 8: Add Reviewers
+## Step 8: Run an AI Code Review
 
-After the PR is open:
+Before requesting a human review, run an AI-powered code review using a tool such as:
 
-1. On the right-hand side of the PR page, click the **gear icon** next to **Reviewers**.
-2. Add the reviewers assigned to your cohort (names shared by your coordinator).
-3. Notify your reviewers via the bootcamp communication channel once the PR is raised.
+* Kodezi
+* CodeRabbit
+* Cursor Review
+* Any equivalent AI code review solution
+
+Review the findings and address issues where appropriate.
+
+Your Pull Request should include:
+
+* Evidence that an AI review was performed
+* A brief summary of the key issues identified and how they were addressed
+
+This step is mandatory and helps ensure code quality before reviewer evaluation.
 
 ---
 
-## Keeping Your Fork Up to Date
+## Step 9: Request Review
 
-If the bootcamp repo is updated during the program, sync your fork before continuing work:
+Once your Pull Request is ready:
 
-```bash
-git fetch upstream
-git checkout main
-git merge upstream/main
-git push origin main
-```
-
-Then rebase your working branch if needed:
-
-```bash
-git checkout <your-name>/<project-name>
-git rebase main
-```
+1. Verify that all changes have been pushed.
+2. Confirm that assigned reviewers have repository access.
+3. Share the Pull Request link through the designated bootcamp communication channel.
+4. Notify your assigned reviewers.
 
 ---
 
@@ -122,15 +191,19 @@ git rebase main
 
 Before requesting a review, confirm the following:
 
-- [ ] Work is inside `<project-folder>/submissions/<your-name>/`
-- [ ] A `README.md` is included describing your work and how to run it
-- [ ] Screenshots are attached as proof of completion
-- [ ] PR title follows the format: `[Bootcamp 2026] <Your Name> — <Project Name>`
-- [ ] Reviewers have been added to the PR
-- [ ] Reviewers have been notified
+* [ ] Repository is created in my GitHub account
+* [ ] Assigned reviewers have been added as collaborators
+* [ ] Work is committed to a feature branch
+* [ ] Pull Request is created into the `main` branch
+* [ ] README.md contains setup and usage instructions
+* [ ] Screenshots or supporting evidence are included where applicable
+* [ ] AI code review has been completed
+* [ ] AI review findings have been addressed or documented
+* [ ] Pull Request title follows the required format
+* [ ] Reviewers have been notified
 
 ---
 
 ## Need Help?
 
-Reach out in the bootcamp communication channel or tag your reviewer directly in a PR comment.
+If you encounter any issues, reach out through the bootcamp communication channel or contact your assigned reviewer for guidance.
