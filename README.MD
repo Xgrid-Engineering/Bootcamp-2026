@@ -120,7 +120,7 @@ git rebase main
 
 ## Submission Checklist
 
-Before requesting a review, confirm the following:
+Before requesting a review confirm the following:
 
 - [ ] Work is inside `<project-folder>/submissions/<your-name>/`
 - [ ] A `README.md` is included describing your work and how to run it
