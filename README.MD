@@ -116,7 +116,34 @@ Your README should include:
 
 ---
 
-## Step 6: Commit and Push Your Work
+## Step 6: Quality Requirements
+
+All bootcamp submissions must follow the following engineering practices.
+
+### Unit Testing
+
+Your project must include automated unit tests for the core business logic.
+
+**Requirements:**
+
+- Write meaningful unit tests covering critical functionality.
+- Include instructions in the `README.md` on how to run the tests.
+- Ensure all tests pass before submitting your work.
+- Aim for reasonable test coverage of the implemented features.
+
+**Examples:**
+
+```bash
+npm test
+# or
+pytest
+# or
+go test ./...
+```
+
+---
+
+## Step 7: Commit and Push Your Work
 
 Commit your changes regularly.
 
@@ -128,7 +155,7 @@ git push origin <your-name>/<project-name>
 
 ---
 
-## Step 7: Create a Pull Request
+## Step 8: Create a Pull Request
 
 Open a Pull Request from your feature branch into your repository's `main` branch.
 
@@ -156,7 +183,28 @@ Include:
 
 ---
 
-## Step 8: Run an AI Code Review
+## Step 9: GitHub Actions / CI
+
+Your repository must include a GitHub Actions workflow that automatically validates your code on every Pull Request.
+
+At a minimum, the workflow should:
+
+- Check out the code
+- Install dependencies
+- Run unit tests
+- Report success or failure in the Pull Request
+
+Example workflow file location:
+
+```text
+.github/workflows/ci.yml
+```
+
+The Pull Request must show a successful GitHub Actions run before requesting a review.
+
+---
+
+## Step 10: Run an AI Code Review
 
 Before requesting a human review, run an AI-powered code review using a tool such as:
 
@@ -176,7 +224,7 @@ This step is mandatory and helps ensure code quality before reviewer evaluation.
 
 ---
 
-## Step 9: Request Review
+## Step 11: Request Review
 
 Once your Pull Request is ready:
 
@@ -194,6 +242,8 @@ Before requesting a review, confirm the following:
 * [ ] Repository is created in my GitHub account
 * [ ] Assigned reviewers have been added as collaborators
 * [ ] Work is committed to a feature branch
+* [ ] Unit test created for core features
+* [ ] GitHub Actions are setup to build and test the project
 * [ ] Pull Request is created into the `main` branch
 * [ ] README.md contains setup and usage instructions
 * [ ] Screenshots or supporting evidence are included where applicable
